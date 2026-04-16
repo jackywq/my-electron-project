@@ -1,0 +1,41 @@
+{
+  "name": "customer-service-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Electron + Vue3 + Ant Design Vue customer service desktop app",
+  "main": "dist-electron/main/index.js",
+  "scripts": {
+    "start": "npm run build && electron .",
+    "dev": "concurrently \"vite\" \"tsc -p tsconfig.electron.json --watch\" \"wait-on tcp:5173 file:dist-electron/main/index.js && VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
+    "build": "vite build && npm run build:electron",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:win": "npm run build",
+    "build:mac": "npm run build",
+    "build:linux": "npm run build",
+    "lint": "eslint . --ext .ts,.vue"
+  },
+  "dependencies": {
+    "ant-design-vue": "^4.2.6",
+    "axios": "^1.8.4",
+    "pinia": "^2.1.7",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^22.14.1",
+    "@vitejs/plugin-vue": "^5.2.3",
+    "concurrently": "^9.1.2",
+    "electron": "^30.5.1",
+    "electron-builder": "^25.1.8",
+    "eslint": "^9.24.0",
+    "eslint-plugin-vue": "^9.33.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.46.2",
+    "vite": "^6.2.6",
+    "vue-eslint-parser": "^10.2.0",
+    "wait-on": "^8.0.3",
+    "vue-tsc": "^2.2.8"
+  }
+}

@@ -1,0 +1,8 @@
+appId: com.customer.service.desktop
+productName: CustomerServiceDesktop
+directories:
+  output: release
+files:
+  - dist/**
+  - dist-electron/**
+  - package.json
