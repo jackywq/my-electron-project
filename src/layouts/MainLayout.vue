@@ -7,15 +7,42 @@
         theme="dark"
         @click="handleMenuClick"
       >
-        <a-menu-item key="/dashboard">数据看板</a-menu-item>
-        <a-menu-item key="/customer">客户管理</a-menu-item>
-        <a-menu-item key="/chat">客服会话</a-menu-item>
-        <a-menu-item key="/workorder">工单系统</a-menu-item>
-        <a-menu-item key="/settings">系统配置</a-menu-item>
+        <a-menu-item key="/dashboard">
+          <span class="menu-icon">📊</span>
+          <span>仪表盘</span>
+        </a-menu-item>
+        <a-menu-item key="/customer">
+          <span class="menu-icon">👥</span>
+          <span>客户管理</span>
+        </a-menu-item>
+        <a-menu-item key="/chat">
+          <span class="menu-icon">💬</span>
+          <span>客服会话</span>
+        </a-menu-item>
+        <a-menu-item key="/workorder">
+          <span class="menu-icon">🧾</span>
+          <span>工单系统</span>
+        </a-menu-item>
+        <a-menu-item key="/settings">
+          <span class="menu-icon">⚙️</span>
+          <span>系统配置</span>
+        </a-menu-item>
       </a-menu>
     </a-layout-sider>
+
     <a-layout>
-      <a-layout-header class="layout-header">客服管理系统</a-layout-header>
+      <a-layout-header class="layout-header">
+        <div class="header-inner">
+          <span class="header-title">客服管理系统</span>
+          <div class="header-actions">
+            <span class="header-user">{{ displayName }}</span>
+            <a-button type="link" danger @click="handleLogout">
+              退出登录
+            </a-button>
+          </div>
+        </div>
+      </a-layout-header>
+
       <a-layout-content class="layout-content">
         <router-view />
       </a-layout-content>
@@ -24,19 +51,30 @@
 </template>
 
 <script setup lang="ts">
-import type { MenuProps } from "ant-design-vue";
-
 import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 
+import { useUserStore } from "@/stores/user";
+
 const route = useRoute();
 const router = useRouter();
-
+const userStore = useUserStore();
 const selectedKey = computed<string>(() => route.path);
 
-/** @param info antd menu click event payload */
-function handleMenuClick(info: MenuProps["onClick"] extends (...args: infer P) => unknown ? P[0] : never): void {
+// 计算用户显示名称
+const displayName = computed(() => {
+  return userStore.userInfo?.name || "未登录用户";
+});
+
+function handleMenuClick(info: { key: string | number }): void {
   router.push(String(info.key));
+}
+
+// 退出登录方法
+async function handleLogout() {
+  userStore.logout();
+  // 跳转到登录页
+  await router.replace("/login");
 }
 </script>
 
@@ -46,13 +84,43 @@ function handleMenuClick(info: MenuProps["onClick"] extends (...args: infer P) =
 }
 
 .layout-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
   background: #fff;
-  border-bottom: 1px solid #f0f0f0;
-  font-size: 16px;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.header-title {
+  font-size: 18px;
   font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-user {
+  font-size: 14px;
 }
 
 .layout-content {
   padding: 16px;
+}
+
+.menu-icon {
+  display: inline-block;
+  width: 18px;
+  margin-right: 8px;
+  text-align: center;
 }
 </style>

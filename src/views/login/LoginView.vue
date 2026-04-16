@@ -8,10 +8,7 @@
           name="username"
           :rules="[{ required: true, message: '请输入用户名' }]"
         >
-          <a-input
-            v-model:value="formState.username"
-            placeholder="请输入用户名"
-          />
+          <a-input v-model:value="formState.username" placeholder="admin" />
         </a-form-item>
 
         <a-form-item
@@ -21,7 +18,7 @@
         >
           <a-input-password
             v-model:value="formState.password"
-            placeholder="请输入密码"
+            placeholder="123456"
             show-password-icon
           />
         </a-form-item>
@@ -55,6 +52,9 @@ const formState = reactive<LoginFormState>({
   password: ""
 });
 
+const VALID_USERNAME = "admin";
+const VALID_PASSWORD = "123456";
+
 // 防重复提交
 const submitting = ref(false);
 
@@ -64,6 +64,14 @@ async function onSubmit() {
 
   try {
     submitting.value = true;
+
+    if (
+      formState.username.trim() !== VALID_USERNAME ||
+      formState.password !== VALID_PASSWORD
+    ) {
+      message.error("用户名或密码错误");
+      return;
+    }
 
     const demoUser: UserInfo = {
       id: "u-1",
@@ -76,9 +84,8 @@ async function onSubmit() {
     message.success("登录成功");
 
     await router.push("/dashboard");
-  } catch (err) {
+  } catch {
     message.error("登录失败");
-    console.error(err);
   } finally {
     submitting.value = false;
   }
